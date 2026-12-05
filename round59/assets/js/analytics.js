@@ -19,6 +19,18 @@
   var preview = location.hostname === "stalins007.github.io";
   var clarityOn = !!CLARITY_ID && onHost;
   var gaOn = !!GA_ID && onHost;
+  /* 6 Dec 2026: keep the address the visitor arrived on, with its ad tags. cw-site-bootstrap.mjs
+     strips the tags from the address bar straight after load, and GA4 and Clarity used to read the
+     address after that, so almost every ad visit was recorded as a plain instagram.com /
+     facebook.com referral. This script runs first (normal script in <head>), so it still sees them. */
+  var LANDING = location.href;
+  var TAG_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id",
+                  "meta_campaign_id", "meta_adset_id", "meta_ad_id"];
+  var TAGS = {};
+  try {
+    var q = new URLSearchParams(location.search);
+    TAG_KEYS.forEach(function (k) { var v = q.get(k); if (v && /^[\w .,:+|\-]{1,160}$/.test(v)) TAGS[k] = v; });
+  } catch (e) {}
 
   window.CWTrack = function (name, tags) {
     tags = tags || {};
@@ -37,6 +49,7 @@
       t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", CLARITY_ID);
     if (preview) window.clarity("set", "env", "preview");
+    for (var t in TAGS) window.clarity("set", t, TAGS[t]);   // ad tags as Clarity filters (Clarity reads the address too late)
   }
 
   if (gaOn) {
@@ -47,7 +60,9 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", GA_ID, preview ? { traffic_type: "internal" } : {});
+    var cfg = { page_location: LANDING };   // the address with its ad tags, so GA4 credits the visit to the ad
+    if (preview) cfg.traffic_type = "internal";
+    window.gtag("config", GA_ID, cfg);
   }
 
   if (!clarityOn && !gaOn) return;

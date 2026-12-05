@@ -91,12 +91,12 @@
   </script>
   <!-- Meta Pixel loader and the consent adapter Cameron's integration package expects. Must load first. -->
   <script src="assets/js/consent.js?v=20261104-formsteps-1"></script>
-  <script src="assets/js/analytics.js?v=20261028-analytics-2"></script>
+  <script src="assets/js/analytics.js?v=20261206-tags-1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="prefetch" href="apply/" />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261205-headline-1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206-headline-2" />
 </head>
 <body>
 
@@ -126,10 +126,10 @@
          Everything fits one phone screen. A photo jumps down to that client's testimonial. ===== -->
     <section class="hero hero-fs">
       <div class="wrap hero-stack">
-        <h1 class="h1" id="heroH1"><span class="t1">Delegate your health.</span> <span class="t2">See the change in 3 months.</span><small class="t3">One message and your plan is adjusted. You keep running your company.</small></h1>   <!-- 5 Dec: headline matches the ad tapped (script below); this is the default for visitors without an ad tag. Was: You run a company. Run your body too. -->
+        <h1 class="h1" id="heroH1" data-headline="default"><span class="t1">You’ve built a business you’re proud of.</span> <span class="t2">Now build a man you’re equally proud of.</span><small class="t3"></small></h1>   <!-- 5 Dec: headline matches the ad tapped (script below); visitors without an ad tag see Cam's original headline (his Master Offer doc), Stalin 6 Dec. Was: You run a company. Run your body too. -->
         <script>
         /* 5 Dec 2026: first-screen headline matched to the Meta ad tapped (utm_content = ad ID or ad name, utm_term = ad set).
-           Website Applications ads: Identity 120253596627310134, Another-Million 120253596627220134, Car 05 120253991347600134.
+           Website Applications ads: Identity 120253596627310134, Another-Million 120253596627220134, Car 05 120253991347600134. No ad tag = the headline written in the HTML (Cam's original).
            ?hl=identity|million|car05|callout|default forces a version (for checking). Logged as event headline_<version> + Clarity tag "headline". */
         (function () {
           var V = {

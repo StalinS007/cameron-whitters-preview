@@ -1206,3 +1206,8 @@ html { scroll-padding-top: 96px; }
 .atoz .proofline { max-width: 560px; margin: 6px auto 26px; padding: 16px 18px; border: 1px solid rgba(26, 22, 18, .14); background: #f9f3e3; font-size: 14.5px; line-height: 1.5; color: var(--body-text); }
 .atoz .proofline b { color: var(--white); }
 .atoz .cta { text-align: center; }
+/* 6 Dec: visitors without an ad tag see Cam's original four-line headline: all white, the smaller size it had before 18 Nov, no line under it */
+.hero.hero-fs h1[data-headline="default"] { font-size: clamp(24px, 3.6vh, 30px); }
+.hero-fs .h1[data-headline="default"] .t2 { color: inherit; }
+.hero-fs .h1 small:empty { display: none; }
+@media (min-width: 900px) { .hero.hero-fs h1[data-headline="default"] { font-size: clamp(30px, 4.6vh, 44px); } }
