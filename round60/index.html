@@ -91,7 +91,7 @@
   </script>
   <!-- Meta Pixel loader and the consent adapter Cameron's integration package expects. Must load first. -->
   <script src="assets/js/consent.js?v=20261104-formsteps-1"></script>
-  <script src="assets/js/analytics.js?v=20261028-analytics-2"></script>
+  <script src="assets/js/analytics.js?v=20261206-tags-1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="prefetch" href="apply/" />
@@ -130,23 +130,21 @@
         <script>
         /* 5 Dec 2026: first-screen headline matched to the Meta ad tapped (utm_content = ad ID or ad name, utm_term = ad set).
            Website Applications ads: Identity 120253596627310134, Another-Million 120253596627220134, Car 05 120253991347600134. No ad tag = the headline written in the HTML (Cam's original).
-           ?hl=identity|million|car05|callout|default forces a version (for checking). Logged as event headline_<version> + Clarity tag "headline". */
+           ?hl=identity|million|car05|default forces a version (for checking). Logged as event headline_<version> + Clarity tag "headline". */
         (function () {
           var V = {
             car05:    ["Delegate your health.", "See the change in 3 months.", "One message and your plan is adjusted. You keep running your company."],
             identity: ["Be impressive without the business.", "In 3 months.", "Physical change guaranteed in the first 3 months, built around your calendar."],
-            million:  ["They don't need another million.", "They need you. Give it 3 months.", "Physical change guaranteed in the first 3 months."],
-            callout:  ["You run a company. Run your body too.", "Change guaranteed in 3 months.", "We agree your result before you start. Not delivered in time, full fee back."]
+            million:  ["They don't need another million.", "They need you. Give it 3 months.", "Physical change guaranteed in the first 3 months."]
           };
           var v = "default";
           try {
             var q = new URLSearchParams(location.search), f = (q.get("hl") || "").toLowerCase();
-            var t = [q.get("utm_content"), q.get("utm_term"), q.get("meta_ad_id")].join(" ");
+            var t = [q.get("utm_content"), q.get("meta_ad_id")].join(" ");   /* 6 Dec (Stalin): only the three Website Applications ads change the headline; every other visitor sees the default */
             if (V[f] || f === "default") v = f;
-            else if (/120253596627310134|identity|self-respect/i.test(t)) v = "identity";
-            else if (/120253596627220134|120253596627270134|million/i.test(t)) v = "million";
-            else if (/call-?out/i.test(t)) v = "callout";
-            else if (/120253991347600134|car ?0\d|\bcar\b/i.test(t)) v = "car05";
+            else if (/120253596627310134|A05 \| Identity/i.test(t)) v = "identity";
+            else if (/120253596627220134|A06 \| Another-Million/i.test(t)) v = "million";
+            else if (/120253991347600134|Car 05 \| Someone Else Controls The Strategy/i.test(t)) v = "car05";
             else v = sessionStorage.getItem("cw_hl") || "default";
             sessionStorage.setItem("cw_hl", v);
           } catch (e) {}
@@ -188,7 +186,7 @@
         <ol>
           <li><span class="when">Today</span><h3>Apply</h3><p>Two questions and your contact details. I personally review every application.</p></li>
           <li><span class="when">Next</span><h3>Private call with me</h3><p>We talk about your goal, your week and the support I recommend.</p></li>
-          <li><span class="when">Week 1</span><h3>90-minute strategy session</h3><p>We agree your result in writing, complete your assessment and map the plan to your calendar.</p></li>
+          <li><span class="when">Next</span><h3>90-minute strategy session</h3><p>We agree your result in writing, complete your assessment and map the plan to your calendar.</p></li>
           <li><span class="when">Months 1 to 3</span><h3>Physical change, guaranteed</h3><p>Training and food planned around your real week. Meeting moved or flying interstate? One message and I adjust it.</p></li>
           <li><span class="when">Month 4 onwards</span><h3>Keep it for good</h3><p>We hold momentum and build it into your everyday life, so it lasts after the engagement.</p></li>
         </ol>
