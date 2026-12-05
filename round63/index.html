@@ -96,7 +96,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="prefetch" href="apply/" />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206-photos-1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206-fit-2" />
 </head>
 <body>
 
@@ -179,12 +179,40 @@
           <button type="button" class="hp-arrow hp-next" data-dir="1" aria-label="More transformations">&#8250;</button>
         </div>
         <script>
+        /* 6 Dec 2026 (Stalin): the photo row loops endlessly. Two copies of the eight photos sit before and after the real ones; when the row stops moving it is moved back by exactly one set, which looks identical, so there is never an end or a gap. Copies pass taps to the real photo. */
         (function () {
           var w = document.querySelector(".hero-proof-wrap"); if (!w) return;
           var s = w.querySelector(".hero-proof"), prev = w.querySelector(".hp-prev"), next = w.querySelector(".hp-next");
-          function upd() { var max = s.scrollWidth - s.clientWidth; w.classList.toggle("no-scroll", max < 4); prev.disabled = s.scrollLeft < 4; next.disabled = s.scrollLeft > max - 4; }
-          [prev, next].forEach(function (b) { b.addEventListener("click", function () { var t = s.querySelector("button"); var step = t ? (t.offsetWidth + 6) * 2 : 200; s.scrollBy({ left: Number(b.dataset.dir) * step, behavior: "smooth" }); window.CWTrack && window.CWTrack("hero_photo_arrow", { dir: b.dataset.dir }); setTimeout(upd, 450); setTimeout(upd, 900); }); });
-          s.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); window.addEventListener("load", upd); upd();
+          var reals = [].slice.call(s.children), K = 2, ref = null;
+          function mk(b) { var c = b.cloneNode(true); c.className = "hp-clone"; c.removeAttribute("data-lb"); c.removeAttribute("data-lb-event"); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; c.addEventListener("click", function () { b.click(); }); return c; }
+          for (var k = 0; k < K; k++) {
+            var pre = document.createDocumentFragment(), post = document.createDocumentFragment();
+            reals.forEach(function (b, i) { var c = mk(b); if (k === 0 && i === 0) ref = c; pre.appendChild(c); post.appendChild(mk(b)); });
+            s.insertBefore(pre, s.firstChild); s.appendChild(post);
+          }
+          var on = false, setW = 0, base = 0, t = null, touching = false;
+          function measure() {
+            on = ref.offsetParent !== null && s.scrollWidth - s.clientWidth > 4;
+            w.classList.toggle("no-scroll", !on); if (!on) return;
+            var r0 = reals[0].getBoundingClientRect().left;
+            setW = r0 - ref.getBoundingClientRect().left;
+            base = s.scrollLeft + r0 - s.getBoundingClientRect().left;
+          }
+          function norm() {
+            if (!on || touching) return;
+            var x = s.scrollLeft;
+            while (x < base - 1) x += setW;
+            while (x >= base + setW - 1) x -= setW;
+            if (Math.abs(x - s.scrollLeft) > 1) s.scrollLeft = x;
+          }
+          function later() { clearTimeout(t); t = setTimeout(norm, 150); }
+          measure(); if (on) s.scrollLeft = base;
+          s.addEventListener("scroll", later, { passive: true });
+          s.addEventListener("touchstart", function () { touching = true; clearTimeout(t); }, { passive: true });
+          s.addEventListener("touchend", function () { touching = false; later(); }, { passive: true });
+          s.addEventListener("touchcancel", function () { touching = false; later(); }, { passive: true });
+          window.addEventListener("resize", function () { var f = on && setW ? (s.scrollLeft - base) / setW : 0; measure(); if (on) s.scrollLeft = base + f * setW; });
+          [prev, next].forEach(function (b) { b.addEventListener("click", function () { var step = (reals[0].offsetWidth + 6) * 2; s.scrollBy({ left: Number(b.dataset.dir) * step, behavior: "smooth" }); window.CWTrack && window.CWTrack("hero_photo_arrow", { dir: b.dataset.dir }); }); });
         })();
         </script>
 
