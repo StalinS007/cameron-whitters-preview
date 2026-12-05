@@ -1211,3 +1211,23 @@ html { scroll-padding-top: 96px; }
 .hero-fs .h1[data-headline="default"] .t2 { color: inherit; }
 .hero-fs .h1 small:empty { display: none; }
 @media (min-width: 900px) { .hero.hero-fs h1[data-headline="default"] { font-size: clamp(30px, 4.6vh, 44px); } }
+
+/* 6 Dec 2026 (Stalin): first-screen client photos get left/right arrows, Before / After on each half, and the time it took */
+.hero-fs .hero-stack > .hero-proof-wrap { position: relative; align-self: stretch; margin: 0 calc(-1 * var(--gutter)) 0 0; }
+.hero-proof-wrap .hero-proof { margin-right: 0; }
+.hero-proof button { position: relative; }
+.hero-proof .hp-ba i { position: absolute; top: 4px; z-index: 1; padding: 3px 4px; background: rgba(0, 0, 0, 0.62); font-family: var(--body, Inter, system-ui, sans-serif); font-size: 8px; font-weight: 700; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--cream); line-height: 1; pointer-events: none; }
+.hero-proof .hp-ba i:first-child { left: 4px; }
+.hero-proof .hp-ba i:last-child { left: calc(50% + 4px); }
+.hero-proof .hp-time { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 2px 5px; background: rgba(0, 0, 0, 0.72); font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--bronze-soft); line-height: 1; pointer-events: none; }
+.hp-arrow { position: absolute; top: 50%; z-index: 2; width: 34px; height: 34px; margin-top: -17px; padding: 0; border: 1px solid rgba(243, 240, 234, 0.45); border-radius: 50%; background: rgba(10, 10, 10, 0.78); color: var(--white); font-size: 24px; line-height: 30px; text-align: center; cursor: pointer; -webkit-appearance: none; appearance: none; transition: opacity .2s; }
+.hp-prev { left: 4px; }
+.hp-next { right: calc(var(--gutter) + 4px); }
+.hp-arrow:disabled { opacity: 0; pointer-events: none; }
+.hero-proof-wrap.no-scroll .hp-arrow { display: none; }
+@media (min-width: 861px) {
+  .hero-fs .hero-stack > .hero-proof-wrap { align-self: center; margin: 0; }
+  .hero-proof .hp-ba i { font-size: 9px; }
+  .hero-proof .hp-time { font-size: 13px; }
+  .hp-prev { left: -44px; } .hp-next { right: -44px; }
+}

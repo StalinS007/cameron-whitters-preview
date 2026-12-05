@@ -96,7 +96,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="prefetch" href="apply/" />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206-headline-2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206-photos-1" />
 </head>
 <body>
 
@@ -130,23 +130,21 @@
         <script>
         /* 5 Dec 2026: first-screen headline matched to the Meta ad tapped (utm_content = ad ID or ad name, utm_term = ad set).
            Website Applications ads: Identity 120253596627310134, Another-Million 120253596627220134, Car 05 120253991347600134. No ad tag = the headline written in the HTML (Cam's original).
-           ?hl=identity|million|car05|callout|default forces a version (for checking). Logged as event headline_<version> + Clarity tag "headline". */
+           ?hl=identity|million|car05|default forces a version (for checking). Logged as event headline_<version> + Clarity tag "headline". */
         (function () {
           var V = {
             car05:    ["Delegate your health.", "See the change in 3 months.", "One message and your plan is adjusted. You keep running your company."],
             identity: ["Be impressive without the business.", "In 3 months.", "Physical change guaranteed in the first 3 months, built around your calendar."],
-            million:  ["They don't need another million.", "They need you. Give it 3 months.", "Physical change guaranteed in the first 3 months."],
-            callout:  ["You run a company. Run your body too.", "Change guaranteed in 3 months.", "We agree your result before you start. Not delivered in time, full fee back."]
+            million:  ["They don't need another million.", "They need you. Give it 3 months.", "Physical change guaranteed in the first 3 months."]
           };
           var v = "default";
           try {
             var q = new URLSearchParams(location.search), f = (q.get("hl") || "").toLowerCase();
-            var t = [q.get("utm_content"), q.get("utm_term"), q.get("meta_ad_id")].join(" ");
+            var t = [q.get("utm_content"), q.get("meta_ad_id")].join(" ");   /* 6 Dec (Stalin): only the three Website Applications ads change the headline; every other visitor sees the default */
             if (V[f] || f === "default") v = f;
-            else if (/120253596627310134|identity|self-respect/i.test(t)) v = "identity";
-            else if (/120253596627220134|120253596627270134|million/i.test(t)) v = "million";
-            else if (/call-?out/i.test(t)) v = "callout";
-            else if (/120253991347600134|car ?0\d|\bcar\b/i.test(t)) v = "car05";
+            else if (/120253596627310134|A05 \| Identity/i.test(t)) v = "identity";
+            else if (/120253596627220134|A06 \| Another-Million/i.test(t)) v = "million";
+            else if (/120253991347600134|Car 05 \| Someone Else Controls The Strategy/i.test(t)) v = "car05";
             else v = sessionStorage.getItem("cw_hl") || "default";
             sessionStorage.setItem("cw_hl", v);
           } catch (e) {}
@@ -166,16 +164,29 @@
 
         <a href="apply/" class="btn btn-lg" data-cta="hero">Apply to Work With Cameron</a>
 
-        <div class="hero-proof" aria-label="Client transformations. Choose one to see it larger.">   <!-- 19 Nov: clients who are NOT in the testimonials below, picked for clear abs in the after photo -->
-          <button type="button" data-lb="Dave · 3 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-15-400.webp" /><img src="assets/img/results/drive-15.jpg" alt="Dave, before and after" width="400" height="400" decoding="async" /></picture></button>
-          <button type="button" data-lb="Marc · 3 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-31-marc-400.webp" /><img src="assets/img/results/drive-31-marc.jpg" alt="Marc, before and after" width="400" height="400" decoding="async" /></picture></button>
-          <button type="button" data-lb="Johan · 3 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/johan-1-400.webp" /><img src="assets/img/results/johan-1.jpg" alt="Johan, before and after" width="400" height="400" decoding="async" /></picture></button>
-          <button type="button" data-lb="Owen · 12 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-09-400.webp" /><img src="assets/img/results/drive-09.jpg" alt="Owen, before and after" width="400" height="400" decoding="async" /></picture></button>
-          <button type="button" data-lb="Omar · 6 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-12-400.webp" /><img src="assets/img/results/drive-12.jpg" alt="Omar, before and after" width="400" height="400" decoding="async" /></picture></button>
-          <button type="button" data-lb="Santee · 3.5 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-13-400.webp" /><img src="assets/img/results/drive-13.jpg" alt="Santee, before and after" width="400" height="400" decoding="async" /></picture></button>
-          <button type="button" data-lb="Sean · 4.5 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-04-400.webp" /><img src="assets/img/results/drive-04.jpg" alt="Sean, before and after" width="400" height="400" decoding="async" /></picture></button>
-          <button type="button" data-lb="Jake · 3.5 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-10-400.webp" /><img src="assets/img/results/drive-10.jpg" alt="Jake, before and after" width="400" height="400" decoding="async" /></picture></button>
+        <div class="hero-proof-wrap">
+          <button type="button" class="hp-arrow hp-prev" data-dir="-1" aria-label="Previous transformations">&#8249;</button>
+          <div class="hero-proof" aria-label="Client transformations. Choose one to see it larger.">   <!-- 19 Nov: clients who are NOT in the testimonials below, picked for clear abs in the after photo -->
+            <button type="button" data-lb="Dave · 3 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-15-400.webp" /><img src="assets/img/results/drive-15.jpg" alt="Dave, before and after" width="400" height="400" decoding="async" /></picture><span class="hp-ba" aria-hidden="true"><i>Before</i><i>After</i></span><span class="hp-time">3 months</span></button>
+            <button type="button" data-lb="Marc · 3 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-31-marc-400.webp" /><img src="assets/img/results/drive-31-marc.jpg" alt="Marc, before and after" width="400" height="400" decoding="async" /></picture><span class="hp-ba" aria-hidden="true"><i>Before</i><i>After</i></span><span class="hp-time">3 months</span></button>
+            <button type="button" data-lb="Johan · 3 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/johan-1-400.webp" /><img src="assets/img/results/johan-1.jpg" alt="Johan, before and after" width="400" height="400" decoding="async" /></picture><span class="hp-ba" aria-hidden="true"><i>Before</i><i>After</i></span><span class="hp-time">3 months</span></button>
+            <button type="button" data-lb="Owen · 12 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-09-400.webp" /><img src="assets/img/results/drive-09.jpg" alt="Owen, before and after" width="400" height="400" decoding="async" /></picture><span class="hp-ba" aria-hidden="true"><i>Before</i><i>After</i></span><span class="hp-time">12 months</span></button>
+            <button type="button" data-lb="Omar · 6 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-12-400.webp" /><img src="assets/img/results/drive-12.jpg" alt="Omar, before and after" width="400" height="400" decoding="async" /></picture><span class="hp-ba" aria-hidden="true"><i>Before</i><i>After</i></span><span class="hp-time">6 months</span></button>
+            <button type="button" data-lb="Santee · 3.5 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-13-400.webp" /><img src="assets/img/results/drive-13.jpg" alt="Santee, before and after" width="400" height="400" decoding="async" /></picture><span class="hp-ba" aria-hidden="true"><i>Before</i><i>After</i></span><span class="hp-time">3.5 months</span></button>
+            <button type="button" data-lb="Sean · 4.5 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-04-400.webp" /><img src="assets/img/results/drive-04.jpg" alt="Sean, before and after" width="400" height="400" decoding="async" /></picture><span class="hp-ba" aria-hidden="true"><i>Before</i><i>After</i></span><span class="hp-time">4.5 months</span></button>
+            <button type="button" data-lb="Jake · 3.5 months" data-lb-event="hero_photo_click"><picture><source type="image/webp" srcset="assets/img/results/drive-10-400.webp" /><img src="assets/img/results/drive-10.jpg" alt="Jake, before and after" width="400" height="400" decoding="async" /></picture><span class="hp-ba" aria-hidden="true"><i>Before</i><i>After</i></span><span class="hp-time">3.5 months</span></button>
+          </div>
+          <button type="button" class="hp-arrow hp-next" data-dir="1" aria-label="More transformations">&#8250;</button>
         </div>
+        <script>
+        (function () {
+          var w = document.querySelector(".hero-proof-wrap"); if (!w) return;
+          var s = w.querySelector(".hero-proof"), prev = w.querySelector(".hp-prev"), next = w.querySelector(".hp-next");
+          function upd() { var max = s.scrollWidth - s.clientWidth; w.classList.toggle("no-scroll", max < 4); prev.disabled = s.scrollLeft < 4; next.disabled = s.scrollLeft > max - 4; }
+          [prev, next].forEach(function (b) { b.addEventListener("click", function () { var t = s.querySelector("button"); var step = t ? (t.offsetWidth + 6) * 2 : 200; s.scrollBy({ left: Number(b.dataset.dir) * step, behavior: "smooth" }); window.CWTrack && window.CWTrack("hero_photo_arrow", { dir: b.dataset.dir }); setTimeout(upd, 450); setTimeout(upd, 900); }); });
+          s.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); window.addEventListener("load", upd); upd();
+        })();
+        </script>
 
       </div>
     </section>
@@ -188,7 +199,7 @@
         <ol>
           <li><span class="when">Today</span><h3>Apply</h3><p>Two questions and your contact details. I personally review every application.</p></li>
           <li><span class="when">Next</span><h3>Private call with me</h3><p>We talk about your goal, your week and the support I recommend.</p></li>
-          <li><span class="when">Week 1</span><h3>90-minute strategy session</h3><p>We agree your result in writing, complete your assessment and map the plan to your calendar.</p></li>
+          <li><span class="when">Next</span><h3>90-minute strategy session</h3><p>We agree your result in writing, complete your assessment and map the plan to your calendar.</p></li>
           <li><span class="when">Months 1 to 3</span><h3>Physical change, guaranteed</h3><p>Training and food planned around your real week. Meeting moved or flying interstate? One message and I adjust it.</p></li>
           <li><span class="when">Month 4 onwards</span><h3>Keep it for good</h3><p>We hold momentum and build it into your everyday life, so it lasts after the engagement.</p></li>
         </ol>
