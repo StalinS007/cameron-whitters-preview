@@ -1189,3 +1189,25 @@ html { scroll-padding-top: 96px; }
   .hero-fs .btn-lg { width: auto; padding: 21px 44px; letter-spacing: 0.22em; }
   .hero-proof { --p: clamp(84px, 12.5vh, 112px); align-self: center; justify-content: center; gap: 8px; margin: 0; padding: 0; overflow: visible; }
 }
+
+/* 5 Dec 2026: headline matched to the ad (time part in bronze, short line under it) + the "3 months" section */
+.hero-fs .h1 .t2 { display: block; color: var(--bronze); }
+.hero-fs .h1 small { display: block; margin-top: 10px; font-family: var(--body); font-size: 15px; line-height: 1.4; letter-spacing: .01em; text-transform: none; font-weight: 400; color: var(--body-text); }
+.atoz { padding: 56px 0 60px; }
+.atoz .eyebrow { text-align: center; margin-bottom: 14px; }
+.atoz h2 { text-align: center; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; margin: 0 0 30px; }
+.atoz ol { list-style: none; margin: 0 auto; padding: 0; max-width: 560px; position: relative; }
+.atoz ol::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+.atoz li { position: relative; padding: 0 0 26px 40px; }
+.atoz li::before { content: ""; position: absolute; left: 4px; top: 4px; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--bronze); background: var(--cream); }
+.atoz .when { display: block; font-family: var(--display); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--bronze); margin-bottom: 4px; }
+.atoz h3 { font-size: 20px; font-weight: 500; margin: 0 0 6px; }
+.atoz p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--body-text); }
+.atoz .proofline { max-width: 560px; margin: 6px auto 26px; padding: 16px 18px; border: 1px solid rgba(26, 22, 18, .14); background: #f9f3e3; font-size: 14.5px; line-height: 1.5; color: var(--body-text); }
+.atoz .proofline b { color: var(--white); }
+.atoz .cta { text-align: center; }
+/* 6 Dec: visitors without an ad tag see Cam's original four-line headline: all white, the smaller size it had before 18 Nov, no line under it */
+.hero.hero-fs h1[data-headline="default"] { font-size: clamp(24px, 3.6vh, 30px); }
+.hero-fs .h1[data-headline="default"] .t2 { color: inherit; }
+.hero-fs .h1 small:empty { display: none; }
+@media (min-width: 900px) { .hero.hero-fs h1[data-headline="default"] { font-size: clamp(30px, 4.6vh, 44px); } }
