@@ -143,7 +143,7 @@
      It starts on a small size straight away and steps up to the sharpest one the connection and player size allow.
      Safari/iPhone plays the stream natively; other browsers use hls.js (self-hosted, loaded once the page has finished loading).
      If streaming fails, it falls back to the single 1080p file above. */
-  const VSL_HLS = "assets/video/hls/master.m3u8?v=20261207-2s";
+  const VSL_HLS = "assets/video/vsl-stream-2s/master.m3u8";
   const HLS_JS = "assets/js/vendor/hls-1.5.20.light.min.js";
   const probe = document.createElement("video");
   const nativeHls = /Apple/.test(navigator.vendor || "") && !!probe.canPlayType("application/vnd.apple.mpegurl");
