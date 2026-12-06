@@ -139,11 +139,43 @@
      then the hosted 1080p file plays in place with the browser's own controls (sound allowed: it starts from a click) ---------- */
   const vsl = $("#vsl");
   const VSL_SRC = "assets/video/cameron-vsl-1080p.mp4?v=20261104";
+  /* 7 Dec 2026 (Stalin: "the videos are taking too long to load"): the VSL now streams in four sizes (360p, 480p, 720p, 1080p).
+     It starts on a small size straight away and steps up to the sharpest one the connection and player size allow.
+     Safari/iPhone plays the stream natively; other browsers use hls.js (self-hosted, loaded once the page has finished loading).
+     If streaming fails, it falls back to the single 1080p file above. */
+  const VSL_HLS = "assets/video/hls/master.m3u8?v=20261207";
+  const HLS_JS = "assets/js/vendor/hls-1.5.20.light.min.js";
+  const probe = document.createElement("video");
+  const nativeHls = /Apple/.test(navigator.vendor || "") && !!probe.canPlayType("application/vnd.apple.mpegurl");
+  let hlsLib = null;
+  const loadHls = () => hlsLib || (hlsLib = new Promise((ok, no) => {
+    if (window.Hls) return ok(window.Hls);
+    const s = document.createElement("script"); s.src = HLS_JS; s.async = true;
+    s.onload = () => (window.Hls ? ok(window.Hls) : no()); s.onerror = no;
+    document.head.appendChild(s);
+  }));
+  if (!nativeHls) {   // fetch the player library ahead of the click so play starts at once
+    const warm = () => loadHls().catch(() => {});
+    if (document.readyState === "complete") setTimeout(warm, 1500); else window.addEventListener("load", () => setTimeout(warm, 1500), { once: true });
+    vsl.addEventListener("pointerenter", warm, { once: true });
+    vsl.addEventListener("touchstart", warm, { once: true, passive: true });
+  }
+  const attachSource = (v) => {
+    const mp4 = () => { const t = v.currentTime || 0; v.src = VSL_SRC; if (t) v.addEventListener("loadedmetadata", () => { v.currentTime = t; }, { once: true }); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if (nativeHls) { v.src = VSL_HLS; v.addEventListener("error", mp4, { once: true }); return Promise.resolve(); }
+    return loadHls().then((Hls) => {
+      if (!Hls.isSupported()) throw 0;
+      const hls = new Hls({ capLevelToPlayerSize: true, abrEwmaDefaultEstimate: 1500000, maxBufferLength: 20 });
+      let failed = false;
+      hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal && !failed) { failed = true; hls.destroy(); mp4(); } });
+      hls.loadSource(VSL_HLS); hls.attachMedia(v);
+    }).catch(() => { v.src = VSL_SRC; });
+  };
   const playVsl = () => {
     if (vsl.classList.contains("played")) return;
     track("vsl_play"); window.CWTrack && window.CWTrack("vsl_play");   // also to Clarity + GA4 (analytics.js)
     const v = document.createElement("video");
-    v.src = VSL_SRC; v.controls = true; v.playsInline = true; v.preload = "auto";
+    v.controls = true; v.playsInline = true; v.preload = "auto";
     v.poster = $(".vsl-poster", vsl).currentSrc || $(".vsl-poster", vsl).src;
     v.setAttribute("aria-label", "Watch Cameron explain the approach, 5 minutes 46 seconds");
     vsl.appendChild(v);
@@ -158,8 +190,12 @@
       if (pct >= 75) milestone("vsl_75"); else if (pct >= 50) milestone("vsl_50"); else if (pct >= 25) milestone("vsl_25");
     });
     v.addEventListener("ended", () => milestone("vsl_end"), { once: true });
+    // The source is set and play() called inside the click itself (iPhone only allows sound from a click; Safari's stream is set at once,
+    // hls.js attaches a moment later and play() is repeated then, which the other browsers allow after a click)
+    const ready = attachSource(v);
     const p = v.play();
     if (p && p.catch) p.catch(() => {});   // if the browser blocks it, the controls are already there to press play
+    if (!nativeHls) ready.then(() => { const q = v.play(); if (q && q.catch) q.catch(() => {}); });
   };
   vsl.addEventListener("click", playVsl);
   vsl.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), playVsl()));
