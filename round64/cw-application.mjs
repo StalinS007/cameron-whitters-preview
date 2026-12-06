@@ -245,7 +245,7 @@ export function mountApplication({
   // Leave false until the real dataset and server canonical ID have been verified in Test Events.
   enableMetaSubmission = false,
   onSubmitted = () => {},
-  // Called each time the visitor reaches a question (Typeform's onQuestionChanged); carries only the question ref.
+  // Called each time a question is on screen (Typeform's onQuestionChanged and onHeightChanged); carries only the question ref.
   onQuestionChanged = () => {},
   onDiagnostic = () => {},
 }) {
@@ -266,6 +266,13 @@ export function mountApplication({
       hideFooter: false,
       autoFocus: false,
       onQuestionChanged: ({ ref, formId: changedFormId } = {}) => {
+        if (destroyed || currentGeneration !== generation) return;
+        if (changedFormId && changedFormId !== formId) return;
+        try { onQuestionChanged({ ref: typeof ref === 'string' ? ref.slice(0, 64) : '' }); } catch { report('question_listener_failed'); }
+      },
+      // 6 Dec 2026: onHeightChanged also carries the question on screen, including the first one shown on load
+      // (no welcome screen any more) and the one a returning visitor resumes on. Same listener; the host dedupes.
+      onHeightChanged: ({ ref, formId: changedFormId } = {}) => {
         if (destroyed || currentGeneration !== generation) return;
         if (changedFormId && changedFormId !== formId) return;
         try { onQuestionChanged({ ref: typeof ref === 'string' ? ref.slice(0, 64) : '' }); } catch { report('question_listener_failed'); }
