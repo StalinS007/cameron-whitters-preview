@@ -26,7 +26,9 @@ export function safeReferrer(raw) {
   } catch { return ''; }
 }
 function safeLabel(raw) {
-  return typeof raw === 'string' && /^[\p{L}\p{N} _.,:+\-]{1,160}$/u.test(raw) ? raw : '';
+  // 6 Dec 2026: Meta campaign / ad set / ad names contain "|", "–" and "&" (e.g. "CW | A05 | Identity",
+  // "02 | Car 05 – Website Test", "Delegate & Flourish"). They were rejected, so the names reached the form blank.
+  return typeof raw === 'string' && /^[\p{L}\p{N} _.,:+\-|&–—\/'()]{1,160}$/u.test(raw) ? raw : '';
 }
 function safeId(raw) {
   return typeof raw === 'string' && /^[A-Za-z0-9_-]{1,512}$/.test(raw) ? raw : '';
