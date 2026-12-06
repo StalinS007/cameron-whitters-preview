@@ -154,8 +154,14 @@
     s.onload = () => (window.Hls ? ok(window.Hls) : no()); s.onerror = no;
     document.head.appendChild(s);
   }));
-  if (!nativeHls) {   // fetch the player library ahead of the click so play starts at once
-    const warm = () => loadHls().catch(() => {});
+  {   // once the page has loaded, fetch the player library and the stream's first 2 seconds (smallest size, about 110 KB) so play starts at once
+    let warmed = false;
+    const warm = () => {
+      if (warmed) return; warmed = true;
+      if (!nativeHls) loadHls().catch(() => {});
+      const base = VSL_HLS.replace(/master\.m3u8$/, "");
+      [VSL_HLS, base + "v3/index.m3u8", base + "v3/s000.ts"].forEach((u) => { try { fetch(u, { priority: "low" }).catch(() => {}); } catch (e) {} });
+    };
     if (document.readyState === "complete") setTimeout(warm, 1500); else window.addEventListener("load", () => setTimeout(warm, 1500), { once: true });
     vsl.addEventListener("pointerenter", warm, { once: true });
     vsl.addEventListener("touchstart", warm, { once: true, passive: true });
