@@ -26,7 +26,9 @@ export function safeReferrer(raw) {
   } catch { return ''; }
 }
 function safeLabel(raw) {
-  return typeof raw === 'string' && /^[\p{L}\p{N} _.,:+\-]{1,160}$/u.test(raw) ? raw : '';
+  // 6 Dec 2026: Meta campaign / ad set / ad names contain "|", "–" and "&" (e.g. "CW | A05 | Identity",
+  // "02 | Car 05 – Website Test", "Delegate & Flourish"). They were rejected, so the names reached the form blank.
+  return typeof raw === 'string' && /^[\p{L}\p{N} _.,:+\-|&–—\/'()]{1,160}$/u.test(raw) ? raw : '';
 }
 function safeId(raw) {
   return typeof raw === 'string' && /^[A-Za-z0-9_-]{1,512}$/.test(raw) ? raw : '';
@@ -245,7 +247,7 @@ export function mountApplication({
   // Leave false until the real dataset and server canonical ID have been verified in Test Events.
   enableMetaSubmission = false,
   onSubmitted = () => {},
-  // Called each time the visitor reaches a question (Typeform's onQuestionChanged); carries only the question ref.
+  // Called each time a question is on screen (Typeform's onQuestionChanged and onHeightChanged); carries only the question ref.
   onQuestionChanged = () => {},
   onDiagnostic = () => {},
 }) {
@@ -266,6 +268,13 @@ export function mountApplication({
       hideFooter: false,
       autoFocus: false,
       onQuestionChanged: ({ ref, formId: changedFormId } = {}) => {
+        if (destroyed || currentGeneration !== generation) return;
+        if (changedFormId && changedFormId !== formId) return;
+        try { onQuestionChanged({ ref: typeof ref === 'string' ? ref.slice(0, 64) : '' }); } catch { report('question_listener_failed'); }
+      },
+      // 6 Dec 2026: onHeightChanged also carries the question on screen, including the first one shown on load
+      // (no welcome screen any more) and the one a returning visitor resumes on. Same listener; the host dedupes.
+      onHeightChanged: ({ ref, formId: changedFormId } = {}) => {
         if (destroyed || currentGeneration !== generation) return;
         if (changedFormId && changedFormId !== formId) return;
         try { onQuestionChanged({ ref: typeof ref === 'string' ? ref.slice(0, 64) : '' }); } catch { report('question_listener_failed'); }

@@ -7,7 +7,7 @@
   <meta name="referrer" content="origin">
   <!-- Added: Meta Pixel loader and the window.CWConsent adapter, resolved synchronously before the module below imports bootstrap. -->
   <script src="../assets/js/consent.js?v=20261104-formsteps-1"></script>
-  <script src="../assets/js/analytics.js?v=20261206-tags-1"></script>
+  <script src="../assets/js/analytics.js?v=20261206-track-1"></script>
   <title>Apply to Work With Cameron</title>
   <meta name="description" content="Apply for a concierge-level transformation with Cameron Whitters, Mr Australia 2026.">
   <link rel="canonical" href="https://www.cameronwhitters.com/apply/">
@@ -44,8 +44,8 @@
     <p class="cw-cookie-link"><a href="../privacy/">Privacy</a></p>
   </main>
   <script type="module">
-    import { attribution } from '../cw-site-bootstrap.mjs?v=20261104-formsteps-1';
-    import { mountApplication } from '../cw-application.mjs?v=20261104-formsteps-1';
+    import { attribution } from '../cw-site-bootstrap.mjs?v=20261206-labels-1';
+    import { mountApplication } from '../cw-application.mjs?v=20261206-labels-1';
     import { hostConfig } from '../host-config.mjs';
     const status = document.querySelector('#status');
     // The Pixel starts before the Typeform loads, so its fresh _fbp/_fbc cookies can reach the form's
@@ -68,13 +68,28 @@
         formId: hostConfig.formId,
         enableMetaSubmission: hostConfig.enableMetaSubmission,
         onSubmitted: () => { window.CWTrack && window.CWTrack('application_submitted'); },
-        // Funnel inside the form: records that question N was reached (form_q1, form_q2, ...). No answers are read.
-        onQuestionChanged: (() => { const seen = []; return ({ ref }) => {
-          if (!ref) return;
-          let n = seen.indexOf(ref) + 1;
-          if (!n) { seen.push(ref); n = seen.length; }
-          window.CWTrack && window.CWTrack('form_q' + n, { question: String(n), question_ref: ref });
-        }; })(),
+        // Funnel inside the form (6 Dec 2026, requested by Cameron's team after the welcome screen was removed):
+        // each question is numbered by its fixed place in the Typeform, not by the order callbacks arrive.
+        // Each section is recorded once per page load; endings and unknown refs are ignored. No answers are read.
+        // If no question callback arrives, application_opened stays the baseline (no invented form_q1).
+        onQuestionChanged: (() => {
+          const SECTION = {
+            '4ed61c45-550b-494d-ab18-cf71197a37d3': 1, // Goal
+            'ff198458-ee68-4fc1-bf75-7b3a5459f1c3': 2, // Profession
+            'cf51085f-4772-4218-a127-e7cd86fa4186': 3, // Why now
+            '918a8fd5-44a4-4c25-8f95-262640534493': 4, // Start timeframe
+            'bc21dd11-91af-4874-9bd9-56a476ab9ee3': 5, // Investment readiness
+            '6bf9fff0-0748-4d99-bb12-3f53b63f3374': 6, // Contact details
+            '5638627a-f22f-48b7-b47f-b02192fb79a5': 6, // Contact details: full name
+          };
+          const sent = {};
+          return ({ ref }) => {
+            const n = SECTION[ref];
+            if (!n || sent[n]) return;
+            sent[n] = true;
+            window.CWTrack && window.CWTrack('form_q' + n, { question: String(n), question_ref: ref });
+          };
+        })(),
         onDiagnostic: ({ code }) => {
           console.warn('[CW application]', code);
           if (code === 'consent_revoked_form_restarted' || code === 'consent_granted_form_restarted') {

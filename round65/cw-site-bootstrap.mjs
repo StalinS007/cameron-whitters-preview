@@ -1,4 +1,4 @@
-import { createAttribution } from './cw-application.mjs?v=20261104-formsteps-1';
+import { createAttribution } from './cw-application.mjs?v=20261206-labels-1';
 import { hostConfig } from './host-config.mjs';
 
 // Install the real host CMP bridge as window.CWConsent before importing this module.

@@ -91,7 +91,7 @@
   </script>
   <!-- Meta Pixel loader and the consent adapter Cameron's integration package expects. Must load first. -->
   <script src="assets/js/consent.js?v=20261104-formsteps-1"></script>
-  <script src="assets/js/analytics.js?v=20261206-tags-1"></script>
+  <script src="assets/js/analytics.js?v=20261206-track-1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="prefetch" href="apply/" />
@@ -212,6 +212,9 @@
           s.addEventListener("touchend", function () { touching = false; later(); }, { passive: true });
           s.addEventListener("touchcancel", function () { touching = false; later(); }, { passive: true });
           window.addEventListener("resize", function () { var f = on && setW ? (s.scrollLeft - base) / setW : 0; measure(); if (on) s.scrollLeft = base + f * setW; });
+          var sx = 0, swiped = false;   /* 6 Dec: first finger-swipe of the photo row per page load is recorded as hero_photo_swipe */
+          s.addEventListener("touchstart", function () { sx = s.scrollLeft; }, { passive: true });
+          s.addEventListener("touchend", function () { if (!swiped && Math.abs(s.scrollLeft - sx) > 20) { swiped = true; window.CWTrack && window.CWTrack("hero_photo_swipe"); } }, { passive: true });
           [prev, next].forEach(function (b) { b.addEventListener("click", function () { var step = (reals[0].offsetWidth + 6) * 2; s.scrollBy({ left: Number(b.dataset.dir) * step, behavior: "smooth" }); window.CWTrack && window.CWTrack("hero_photo_arrow", { dir: b.dataset.dir }); }); });
         })();
         </script>
@@ -598,9 +601,9 @@
 
   <!-- Campaign attribution (Cameron's package). Runs first; the Pixel is released afterwards, once the URL is clean. -->
   <script type="module">
-    import './cw-site-bootstrap.mjs?v=20261104-formsteps-1';
+    import './cw-site-bootstrap.mjs?v=20261206-labels-1';
     window.CWReleasePixel && window.CWReleasePixel();
   </script>
-  <script src="assets/js/main.js?v=20261119-firstscreen-2"></script>
+  <script src="assets/js/main.js?v=20261206-track-1"></script>
 </body>
 </html>
