@@ -69,9 +69,16 @@
 
   if (gaOn) {
     /* Standard Google tag (gtag.js) */
-    var g = document.createElement("script"); g.async = true;
-    g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-    document.head.appendChild(g);
+    /* 6 Dec 2026: gtag.js is added once the page has been read (DOMContentLoaded), which is after
+       cw-site-bootstrap.mjs has cleaned the address bar. Added earlier, GA4 saw that clean-up as a move to
+       a second page and counted two page views for every ad visit. The page view still carries the full
+       arrival address (page_location: LANDING below); events called before then wait in dataLayer. */
+    var addGtag = function () {
+      var g = document.createElement("script"); g.async = true;
+      g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+      document.head.appendChild(g);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addGtag); else addGtag();
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
