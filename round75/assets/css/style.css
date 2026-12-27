@@ -1226,3 +1226,13 @@ html { scroll-padding-top: 96px; }
   .hero.hero-fs { padding: 92px 0 22px; }
   .hero-fs .vsl { max-width: clamp(480px, calc((100vh - 564px) * 16 / 9), 960px); }
 }
+
+/* 27 Dec 2026 (Stalin): headline broken by meaning. Phones: result large, time benefit under it at the same width, protocol as a small bronze line. Computers: one line + the bronze line. */
+.hero.hero-fs h1.h1-shred { font-size: min(10.2vw, 44px); line-height: 1.08; }
+.h1-shred .s-b { margin-top: 6px; font-size: .603em; line-height: 1.15; }
+.h1-shred .s-by { margin-top: 14px; font-size: min(3.7vw, 16px); line-height: 1.3; font-weight: 400; letter-spacing: .1em; color: var(--bronze-soft); }
+@media (min-width: 861px) {
+  .hero.hero-fs h1.h1-shred { font-size: clamp(30px, 4.8vh, 46px); }
+  .h1-shred .s-main > span { display: inline; font-size: 1em; }
+  .h1-shred .s-by { margin-top: 10px; font-size: clamp(16px, 2.1vh, 20px); letter-spacing: .14em; }
+}
