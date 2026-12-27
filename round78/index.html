@@ -98,7 +98,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="prefetch" href="apply/" />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261227-headline-2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227-onebyone-1" />
 </head>
 <body>
 
@@ -165,16 +165,50 @@
           <button type="button" class="hp-arrow hp-next" data-dir="1" aria-label="More transformations"><svg viewBox="0 0 12 24" width="12" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3l8 9-8 9"/></svg></button>
         </div>
         <script>
-        /* 27 Dec 2026 (Stalin): light arrows beside the client photos. Two photos per tap on phones, most of a screen on computers; past either end it carries on from the other end. */
+        /* 27 Dec 2026 (Stalin): the client photos feel endless in both directions. A copy of all the photos sits before and after the real ones;
+           when the row comes to rest inside a copy it is moved by exactly one set, which looks identical, so there is no rewind and no end.
+           Arrows: one photo per tap, so one new client comes in at the end and one leaves at the other. Copies pass their taps to the real photo. */
         (function () {
-          var w = document.querySelector(".hero-proof-wrap"), s = w.querySelector(".hero-proof");
-          function fit() { var c = s.children, l = c[c.length - 1]; w.classList.toggle("no-scroll", l.offsetLeft + l.offsetWidth - c[0].offsetLeft <= w.clientWidth); }
-          fit(); window.addEventListener("resize", fit); window.addEventListener("load", fit);
+          var w = document.querySelector(".hero-proof-wrap"), s = w.querySelector(".hero-proof"), reals = [].slice.call(s.children);
+          function copies() {
+            var f = document.createDocumentFragment();
+            reals.forEach(function (b) {
+              var c = b.cloneNode(true);
+              c.removeAttribute("data-lb"); c.removeAttribute("data-lb-event");
+              c.className = "hp-copy"; c.tabIndex = -1; c.setAttribute("aria-hidden", "true");
+              c.addEventListener("click", function () { b.click(); });
+              f.appendChild(c);
+            });
+            return f;
+          }
+          s.insertBefore(copies(), s.firstChild); s.appendChild(copies());
+          var first = s.children[0], one = 0, set = 0, goal = null, timer = 0, touching = false;
+          function measure() {
+            var l = reals[0].getBoundingClientRect().left;
+            one = reals[1].getBoundingClientRect().left - l;
+            set = l - first.getBoundingClientRect().left;      /* width of one full set; also where the real photos start */
+          }
+          function settle() {                                    /* at rest: bring the row back onto the real photos, unseen */
+            if (touching) return;
+            var x = s.scrollLeft, y = x;
+            while (y < set - 1) y += set;
+            while (y >= 2 * set - 1) y -= set;
+            goal = null;
+            if (y !== x) s.scrollLeft = y;
+          }
+          function later() { clearTimeout(timer); timer = setTimeout(settle, 140); }
+          measure(); s.scrollLeft = set;
+          s.addEventListener("scroll", later, { passive: true });
+          s.addEventListener("touchstart", function () { touching = true; goal = null; clearTimeout(timer); }, { passive: true });
+          ["touchend", "touchcancel"].forEach(function (e) { s.addEventListener(e, function () { touching = false; later(); }, { passive: true }); });
+          window.addEventListener("resize", function () { var n = one ? (s.scrollLeft - set) / one : 0; measure(); s.scrollLeft = set + n * one; });
           [].forEach.call(w.querySelectorAll(".hp-arrow"), function (b) {
             b.addEventListener("click", function () {
-              var dir = Number(b.dataset.dir), max = s.scrollWidth - s.clientWidth, c = s.children, x = s.scrollLeft;
-              var one = c[1].offsetLeft - c[0].offsetLeft, to = x + dir * Math.max(2, Math.floor(s.clientWidth / one) - 1) * one;
-              if (dir > 0) to = x >= max - 5 ? 0 : Math.min(to, max); else to = x <= 5 ? max : Math.max(to, 0);
+              var dir = Number(b.dataset.dir), step = dir * one;
+              var to = set + Math.round(((goal === null ? s.scrollLeft : goal) - set) / one) * one + step;   /* quick taps add up */
+              if (to < 0) { s.scrollLeft += set; to += set; }
+              else if (to > 3 * set - s.clientWidth - one) { s.scrollLeft -= set; to -= set; }
+              goal = to;
               s.scrollTo({ left: to, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
               window.CWTrack && window.CWTrack("hero_photo_arrow", { dir: b.dataset.dir });
             });
