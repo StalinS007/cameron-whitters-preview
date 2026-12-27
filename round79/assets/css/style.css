@@ -1217,14 +1217,14 @@ html { scroll-padding-top: 96px; }
 @media (hover: hover) { .hp-arrow:hover { opacity: 1; } }
 .hero-proof-wrap.no-scroll .hp-arrow { display: none; }
 @media (min-width: 861px) {
-  .hero-proof-wrap .hero-proof { --p: clamp(118px, 17vh, 140px); justify-content: flex-start; overflow-x: auto; }
+  .hero-proof-wrap .hero-proof { --n: 7; --p: calc((min(100vw, 1180px) - 64px - (var(--n) - 1) * 8px) / var(--n)); justify-content: flex-start; overflow-x: auto; }   /* exactly seven whole photos between the arrows */
   .hero-proof-wrap.no-scroll .hero-proof { justify-content: center; }
   .hero-proof .hp-ba i { top: 6px; padding: 4px 6px; font-size: 9.5px; }
   .hero-proof .hp-ba i:first-child { left: 6px; }
   .hero-proof .hp-ba i:last-child { left: calc(50% + 6px); }
   .hero-proof .hp-time { padding: 6px 2px 7px; font-size: 15px; }
   .hero.hero-fs { padding: 92px 0 22px; }
-  .hero-fs .vsl { max-width: clamp(480px, calc((100vh - 564px) * 16 / 9), 960px); }
+  .hero-fs .vsl { max-width: clamp(460px, calc((100vh - 578px) * 16 / 9), 960px); }
 }
 
 /* 27 Dec 2026 (Stalin): headline broken by meaning, all white and bold, sizes close together. Phones: three lines. Computers: two. */
@@ -1235,4 +1235,11 @@ html { scroll-padding-top: 96px; }
   .hero.hero-fs h1.h1-shred { font-size: clamp(29px, 4.5vh, 43px); }
   .h1-shred .s-main > span { display: inline; font-size: 1em; }
   .h1-shred .s-by { margin-top: 4px; font-size: .8em; }
+}
+@media (min-width: 1100px) and (max-height: 760px) { .hero-proof-wrap .hero-proof { --n: 9; } }   /* short laptop screens: nine smaller photos so the row stays on the first screen */
+
+/* 27 Dec 2026 (Stalin): no Apply button in the top menu while the main one is on screen (computers; the phone and tablet menu keeps its own) */
+@media (min-width: 1181px) {
+  .nav .nav-links .btn { max-width: 340px; overflow: hidden; transition: max-width .35s var(--ease), padding .35s var(--ease), margin .35s var(--ease), opacity .25s, visibility 0s; }
+  .nav.at-hero .nav-links .btn { max-width: 0; padding-left: 0; padding-right: 0; margin-left: -30px; border-width: 0; opacity: 0; visibility: hidden; transition: max-width .35s var(--ease), padding .35s var(--ease), margin .35s var(--ease), opacity .2s, visibility 0s .35s; }
 }

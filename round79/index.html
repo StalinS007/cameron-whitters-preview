@@ -98,12 +98,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="prefetch" href="apply/" />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261227-headline-2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227-navapply-1" />
 </head>
 <body>
 
   <!-- NAV: logo and one action. Shrinks on mobile once scrolled. -->
-  <header class="nav" id="nav">
+  <header class="nav at-hero" id="nav">
     <div class="wrap">
       <nav class="nav-links" id="navLinks" aria-label="Sections">
         <a href="#results">Results</a>
@@ -165,9 +165,15 @@
           <button type="button" class="hp-arrow hp-next" data-dir="1" aria-label="More transformations"><svg viewBox="0 0 12 24" width="12" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3l8 9-8 9"/></svg></button>
         </div>
         <script>
+        /* 27 Dec 2026 (Stalin): the Apply button in the top menu is hidden while the main Apply button is on screen, and comes back once it is scrolled past */
+        (function () {
+          var n = document.getElementById("nav"), b = document.querySelector('[data-cta="hero"]');
+          if (!("IntersectionObserver" in window)) { n.classList.remove("at-hero"); return; }
+          new IntersectionObserver(function (e) { n.classList.toggle("at-hero", e[e.length - 1].isIntersecting); }, { rootMargin: "-70px 0px 0px 0px" }).observe(b);
+        })();
         /* 27 Dec 2026 (Stalin): the client photos feel endless in both directions. A copy of all the photos sits before and after the real ones;
            when the row comes to rest inside a copy it is moved by exactly one set, which looks identical, so there is no rewind and no end.
-           Arrows: two photos per tap on phones, most of a screen on computers. Copies pass their taps to the real photo. */
+           Arrows: one photo per tap, so one new client comes in at the end and one leaves at the other. Copies pass their taps to the real photo. */
         (function () {
           var w = document.querySelector(".hero-proof-wrap"), s = w.querySelector(".hero-proof"), reals = [].slice.call(s.children);
           function copies() {
@@ -204,7 +210,7 @@
           window.addEventListener("resize", function () { var n = one ? (s.scrollLeft - set) / one : 0; measure(); s.scrollLeft = set + n * one; });
           [].forEach.call(w.querySelectorAll(".hp-arrow"), function (b) {
             b.addEventListener("click", function () {
-              var dir = Number(b.dataset.dir), step = dir * Math.max(2, Math.floor(s.clientWidth / one) - 1) * one;
+              var dir = Number(b.dataset.dir), step = dir * one;
               var to = set + Math.round(((goal === null ? s.scrollLeft : goal) - set) / one) * one + step;   /* quick taps add up */
               if (to < 0) { s.scrollLeft += set; to += set; }
               else if (to > 3 * set - s.clientWidth - one) { s.scrollLeft -= set; to -= set; }
