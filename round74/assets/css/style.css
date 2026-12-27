@@ -1204,3 +1204,25 @@ html { scroll-padding-top: 96px; }
   .hero-proof .hp-ba i { font-size: 9px; }
   .hero-proof .hp-time { font-size: 13px; }
 }
+
+/* 27 Dec 2026 (Stalin): name removed from the top left of the website landing page, so the menu sits on the right by itself */
+.nav .wrap > .nav-links:first-child { margin-left: auto; }
+.nav .wrap > .burger { margin-left: auto; }
+
+/* 27 Dec 2026 (Stalin): light arrows either side of the client photos, in the page margin so they never cover a photo. Hidden when all eight fit. */
+.hero-fs .hero-stack > .hero-proof-wrap { display: flex; align-items: stretch; align-self: stretch; margin: 0 calc(-1 * var(--gutter)); }
+.hero-proof-wrap .hero-proof { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; }
+.hp-arrow { flex: 0 0 32px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: var(--cream); opacity: .6; cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; transition: opacity .2s; }
+.hp-arrow:active { opacity: 1; }
+@media (hover: hover) { .hp-arrow:hover { opacity: 1; } }
+.hero-proof-wrap.no-scroll .hp-arrow { display: none; }
+@media (min-width: 861px) {
+  .hero-proof-wrap .hero-proof { --p: clamp(118px, 17vh, 140px); justify-content: flex-start; overflow-x: auto; }
+  .hero-proof-wrap.no-scroll .hero-proof { justify-content: center; }
+  .hero-proof .hp-ba i { top: 6px; padding: 4px 6px; font-size: 9.5px; }
+  .hero-proof .hp-ba i:first-child { left: 6px; }
+  .hero-proof .hp-ba i:last-child { left: calc(50% + 6px); }
+  .hero-proof .hp-time { padding: 6px 2px 7px; font-size: 15px; }
+  .hero.hero-fs { padding: 92px 0 22px; }
+  .hero-fs .vsl { max-width: clamp(480px, calc((100vh - 564px) * 16 / 9), 960px); }
+}
