@@ -1226,3 +1226,13 @@ html { scroll-padding-top: 96px; }
   .hero.hero-fs { padding: 92px 0 22px; }
   .hero-fs .vsl { max-width: clamp(480px, calc((100vh - 564px) * 16 / 9), 960px); }
 }
+
+/* 27 Dec 2026 (Stalin): headline broken by meaning, all white and bold, sizes close together. Phones: three lines. Computers: two. */
+.hero.hero-fs h1.h1-shred { font-size: min(6.95vw, 31px); line-height: 1.12; }
+.h1-shred .s-b { margin-top: 2px; font-size: .885em; line-height: 1.15; }
+.h1-shred .s-by { margin-top: 3px; font-size: .655em; line-height: 1.2; }
+@media (min-width: 861px) {
+  .hero.hero-fs h1.h1-shred { font-size: clamp(29px, 4.5vh, 43px); }
+  .h1-shred .s-main > span { display: inline; font-size: 1em; }
+  .h1-shred .s-by { margin-top: 4px; font-size: .8em; }
+}
