@@ -1237,3 +1237,19 @@ html { scroll-padding-top: 96px; }
   .h1-shred .s-by { margin-top: 4px; font-size: .8em; }
 }
 @media (min-width: 1100px) and (max-height: 760px) { .hero-proof-wrap .hero-proof { --n: 9; } }   /* short laptop screens: nine smaller photos so the row stays on the first screen */
+
+/* 27 Dec 2026 (Stalin): no Apply button in the top menu while the main one is on screen (computers; the phone and tablet menu keeps its own) */
+@media (min-width: 1181px) {
+  .nav .nav-links .btn { max-width: 340px; overflow: hidden; transition: max-width .35s var(--ease), padding .35s var(--ease), margin .35s var(--ease), opacity .25s, visibility 0s; }
+  .nav.at-hero .nav-links .btn { max-width: 0; padding-left: 0; padding-right: 0; margin-left: -30px; border-width: 0; opacity: 0; visibility: hidden; transition: max-width .35s var(--ease), padding .35s var(--ease), margin .35s var(--ease), opacity .2s, visibility 0s .35s; }
+}
+
+/* 27 Dec 2026 (Stalin): the photo row always shows whole photos: three on phones, five on large phones / small tablets, seven on computers. Taps and swipes both come to rest on whole photos. */
+.hero-proof-wrap .hero-proof { scroll-snap-type: x mandatory; }
+.hero-proof-wrap .hero-proof button { scroll-snap-align: start; }
+@media (max-width: 860px) {
+  .hp-arrow { flex-basis: 28px; }
+  .hero-proof-wrap .hero-proof { --n: 3; --w: calc((100vw - 56px - (var(--n) - 1) * 6px) / var(--n)); --p: var(--w); }
+  @supports (width: round(down, 10.5px, 1px)) { .hero-proof-wrap .hero-proof { --p: round(down, var(--w), 1px); } }
+}
+@media (min-width: 521px) and (max-width: 860px) { .hero-proof-wrap .hero-proof { --n: 5; } }
